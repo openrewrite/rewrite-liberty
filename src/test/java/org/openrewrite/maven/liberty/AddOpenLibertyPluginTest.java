@@ -168,6 +168,7 @@ class AddOpenLibertyPluginTest implements RewriteTest {
                     <groupId>com.demo</groupId>
                     <artifactId>app-name</artifactId>
                     <version>1.0-SNAPSHOT</version>
+                    <packaging>pom</packaging>
                     <modules>
                         <module>child</module>
                     </modules>
@@ -184,6 +185,7 @@ class AddOpenLibertyPluginTest implements RewriteTest {
                     <groupId>com.demo</groupId>
                     <artifactId>app-name</artifactId>
                     <version>1.0-SNAPSHOT</version>
+                    <packaging>pom</packaging>
                     <modules>
                         <module>child</module>
                     </modules>
