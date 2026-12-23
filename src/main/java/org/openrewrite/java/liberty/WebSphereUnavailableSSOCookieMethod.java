@@ -39,23 +39,23 @@ public class WebSphereUnavailableSSOCookieMethod extends Recipe {
     String description = "Replace `WSSecurityHelper.revokeSSOCookies(request, response)` with `request.logout()`.";
 
     private static final String WSSECURITY_HELPER = "com.ibm.websphere.security.WSSecurityHelper";
-    private static final MethodMatcher METHOD_PATTERN = new MethodMatcher(WSSECURITY_HELPER + " revokeSSOCookies(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)");
+    private static final MethodMatcher METHOD_PATTERN = new MethodMatcher( WSSECURITY_HELPER + " revokeSSOCookies(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)" );
 
-    Set<String> tags = new HashSet<>(Arrays.asList("liberty", "websphere"));
+    Set<String> tags = new HashSet<>( Arrays.asList( "liberty", "websphere" ) );
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return new JavaVisitor<ExecutionContext>() {
             @Override
             public J visitMethodInvocation(J.MethodInvocation method, ExecutionContext ctx) {
-                if (METHOD_PATTERN.matches(method)) {
-                    maybeRemoveImport(WSSECURITY_HELPER);
-                    return JavaTemplate.builder("#{any()}.logout()")
-                            .javaParser(JavaParser.fromJavaVersion().classpathFromResources(ctx, "websecurity_logout_test"))
-                            .build()
-                            .apply(getCursor(), method.getCoordinates().replace(), method.getArguments().get(0));
+                if (METHOD_PATTERN.matches( method )) {
+                    maybeRemoveImport( WSSECURITY_HELPER );
+                    return JavaTemplate.builder( "#{any()}.logout()" )
+                      .javaParser( JavaParser.fromJavaVersion().classpathFromResources( ctx, "websecurity_logout_test" ) )
+                      .build()
+                      .apply( getCursor(), method.getCoordinates().replace(), method.getArguments().get( 0 ) );
                 }
-                return super.visitMethodInvocation(method, ctx);
+                return super.visitMethodInvocation( method, ctx );
             }
         };
     }

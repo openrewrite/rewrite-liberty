@@ -27,7 +27,7 @@ class RemoveWas2LibertyNonPortableJndiLookupTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipe(new RemoveWas2LibertyNonPortableJndiLookup());
+        spec.recipe( new RemoveWas2LibertyNonPortableJndiLookup() );
     }
 
 

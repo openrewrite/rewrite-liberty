@@ -29,10 +29,10 @@ class WebSphereUnavailableSSOMethodsTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "websecurity_logout_test", "websecurity_logout_test"))
-          .recipe(Environment.builder()
-            .scanRuntimeClasspath("org.openrewrite.java.liberty")
-            .build().activateRecipes("org.openrewrite.java.liberty.WebSphereUnavailableSSOMethods"));
+        spec.parser( JavaParser.fromJavaVersion().classpathFromResources( new InMemoryExecutionContext(), "websecurity_logout_test", "websecurity_logout_test" ) )
+          .recipe( Environment.builder()
+            .scanRuntimeClasspath( "org.openrewrite.java.liberty" )
+            .build().activateRecipes( "org.openrewrite.java.liberty.WebSphereUnavailableSSOMethods" ) );
     }
 
     @DocumentExample
@@ -57,7 +57,7 @@ class WebSphereUnavailableSSOMethodsTest implements RewriteTest {
                   }
               }
               """,
-                """
+            """
               import com.ibm.websphere.security.web.WebSecurityHelper;
 
               import javax.servlet.http.Cookie;

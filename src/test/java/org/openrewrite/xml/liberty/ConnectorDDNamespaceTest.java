@@ -27,7 +27,7 @@ class ConnectorDDNamespaceTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipeFromResources("org.openrewrite.xml.liberty.ConnectorDDNamespaceRule");
+          .recipeFromResources( "org.openrewrite.xml.liberty.ConnectorDDNamespaceRule" );
     }
 
     @DocumentExample

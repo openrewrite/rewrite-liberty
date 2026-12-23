@@ -29,6 +29,6 @@ class RecipesConfigureTest implements RewriteTest {
       "org.openrewrite.maven.liberty"
     })
     void recipesConfigure(String packageName) {
-        assertRecipesConfigure(packageName);
+        assertRecipesConfigure( packageName );
     }
 }

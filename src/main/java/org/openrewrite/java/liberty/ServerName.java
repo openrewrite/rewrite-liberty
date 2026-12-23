@@ -37,30 +37,30 @@ public class ServerName extends Recipe {
     final String description = "`ServerName.getDisplayName()` is not available in Liberty.";
 
     @Getter
-    final Set<String> tags = new HashSet<>(Arrays.asList("liberty", "websphere"));
+    final Set<String> tags = new HashSet<>( Arrays.asList( "liberty", "websphere" ) );
 
     private static final String SERVER_NAME = "com.ibm.websphere.runtime.ServerName";
-    private static final MethodMatcher GET_DISPLAY_NAME = new MethodMatcher(SERVER_NAME + " getDisplayName()");
-    private static final MethodMatcher GET_FULL_NAME = new MethodMatcher(SERVER_NAME + " getFullName()");
+    private static final MethodMatcher GET_DISPLAY_NAME = new MethodMatcher( SERVER_NAME + " getDisplayName()" );
+    private static final MethodMatcher GET_FULL_NAME = new MethodMatcher( SERVER_NAME + " getFullName()" );
 
     private static final String ADMIN_SERVICE = "com.ibm.websphere.management.AdminService";
-    private static final MethodMatcher GET_PROCESS_NAME = new MethodMatcher(ADMIN_SERVICE + " getProcessName()");
+    private static final MethodMatcher GET_PROCESS_NAME = new MethodMatcher( ADMIN_SERVICE + " getProcessName()" );
 
     private static final String RAS_HELPER = "com.ibm.ejs.ras.RasHelper";
-    private static final MethodMatcher GET_SERVER_NAME = new MethodMatcher(RAS_HELPER + " getServerName()");
+    private static final MethodMatcher GET_SERVER_NAME = new MethodMatcher( RAS_HELPER + " getServerName()" );
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return new JavaIsoVisitor<ExecutionContext>() {
             @Override
             public J.MethodInvocation visitMethodInvocation(J.MethodInvocation elem, ExecutionContext ctx) {
-                if (GET_DISPLAY_NAME.matches(elem) || GET_FULL_NAME.matches(elem) || GET_PROCESS_NAME.matches(elem) || GET_SERVER_NAME.matches(elem)) {
-                    maybeRemoveImport(SERVER_NAME);
-                    maybeRemoveImport(ADMIN_SERVICE);
-                    maybeRemoveImport(RAS_HELPER);
+                if (GET_DISPLAY_NAME.matches( elem ) || GET_FULL_NAME.matches( elem ) || GET_PROCESS_NAME.matches( elem ) || GET_SERVER_NAME.matches( elem )) {
+                    maybeRemoveImport( SERVER_NAME );
+                    maybeRemoveImport( ADMIN_SERVICE );
+                    maybeRemoveImport( RAS_HELPER );
                     return JavaTemplate.apply( "System.getProperty(\"wlp.server.name\")", getCursor(), elem.getCoordinates().replace() );
                 }
-                return super.visitMethodInvocation(elem, ctx);
+                return super.visitMethodInvocation( elem, ctx );
             }
         };
     }

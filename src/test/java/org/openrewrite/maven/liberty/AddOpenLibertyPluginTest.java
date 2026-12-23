@@ -27,7 +27,7 @@ class AddOpenLibertyPluginTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipeFromResources("org.openrewrite.maven.liberty.AddOpenLibertyPlugin");
+        spec.recipeFromResources( "org.openrewrite.maven.liberty.AddOpenLibertyPlugin" );
     }
 
     @DocumentExample

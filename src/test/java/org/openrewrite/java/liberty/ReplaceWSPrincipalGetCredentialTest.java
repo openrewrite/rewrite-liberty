@@ -28,9 +28,9 @@ class ReplaceWSPrincipalGetCredentialTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipe(new ReplaceWSPrincipalGetCredential())
+          .recipe( new ReplaceWSPrincipalGetCredential() )
           //language=java
-          .parser(JavaParser.fromJavaVersion()
+          .parser( JavaParser.fromJavaVersion()
             .dependsOn(
               """
                 package com.ibm.websphere.security.auth;

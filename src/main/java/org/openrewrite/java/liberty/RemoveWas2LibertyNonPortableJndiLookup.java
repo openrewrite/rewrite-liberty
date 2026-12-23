@@ -44,7 +44,7 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
     final String description = "Remove the use of invalid JNDI properties from Hashtable.";
 
     @Getter
-    final Set<String> tags = new HashSet<>(Arrays.asList("liberty", "websphere"));
+    final Set<String> tags = new HashSet<>( Arrays.asList( "liberty", "websphere" ) );
 
     @Override
     public Set<JavaType.Variable> getInitialValue(ExecutionContext ctx) {
@@ -61,7 +61,7 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
                 for (J.VariableDeclarations.NamedVariable variable : vd.getVariables()) {
                     Expression initializer = variable.getInitializer();
                     if (initializer != null) {
-                        checkForPropertiesVariable(variable.getVariableType(), initializer);
+                        checkForPropertiesVariable( variable.getVariableType(), initializer );
                     }
                 }
                 return vd;
@@ -75,9 +75,9 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
                 }
                 J.Identifier assignmentVariableIdentifier = (J.Identifier) assignmentVariable;
                 JavaType.Variable variable = assignmentVariableIdentifier.getFieldType();
-                if (!checkForPropertiesVariable(variable, assignment.getAssignment())) {
+                if (!checkForPropertiesVariable( variable, assignment.getAssignment() )) {
                     // If present, remove the variable from the accumulator since it was reassigned to an unrelated value
-                    acc.remove(variable);
+                    acc.remove( variable );
                 }
                 return assignment;
             }
@@ -86,8 +86,8 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
             private boolean checkForPropertiesVariable(JavaType.Variable variable, Expression value) {
                 if (value instanceof J.Literal) {
                     String stringValue = ((J.Literal) value).toString();
-                    if (stringValue.equals(INITIAL_PROPERTY) || stringValue.equals(URL_PROPERTY)) {
-                        acc.add(variable);
+                    if (stringValue.equals( INITIAL_PROPERTY ) || stringValue.equals( URL_PROPERTY )) {
+                        acc.add( variable );
                         return true;
                     }
                 }
@@ -98,7 +98,7 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor(Set<JavaType.Variable> acc) {
-        MethodMatcher methodMatcher = new MethodMatcher("java.util.Hashtable put(..)", false);
+        MethodMatcher methodMatcher = new MethodMatcher( "java.util.Hashtable put(..)", false );
 
 
         return new JavaIsoVisitor<ExecutionContext>() {
@@ -106,15 +106,15 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
             @Override
             public J.@Nullable MethodInvocation visitMethodInvocation(J.MethodInvocation mi, ExecutionContext ctx) {
                 // Return if this method does not match Hashtable.put()
-                if (!methodMatcher.matches(mi)) {
+                if (!methodMatcher.matches( mi )) {
                     return mi;
                 }
 
-                Expression firstArgument = mi.getArguments().get(0);
+                Expression firstArgument = mi.getArguments().get( 0 );
                 if (firstArgument instanceof J.Literal) {
                     // Return if the first argument is a literal and does not match either property
                     String stringValue = ((J.Literal) firstArgument).toString();
-                    if (!stringValue.equals(INITIAL_PROPERTY) && !stringValue.equals(URL_PROPERTY)) {
+                    if (!stringValue.equals( INITIAL_PROPERTY ) && !stringValue.equals( URL_PROPERTY )) {
                         return mi;
                     }
                 } else if (firstArgument instanceof J.Identifier) {
@@ -123,7 +123,7 @@ public class RemoveWas2LibertyNonPortableJndiLookup extends ScanningRecipe<Set<J
                         return mi;
                     }
                     // Remove the variable if this was the only use
-                    doAfterVisit( new RemoveUnusedLocalVariables(null, null, null).getVisitor() );
+                    doAfterVisit( new RemoveUnusedLocalVariables( null, null, null ).getVisitor() );
                     doAfterVisit( new RemoveUnusedPrivateFields().getVisitor() );
                 }
 

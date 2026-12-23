@@ -33,11 +33,11 @@ public class PersistenceXmlLocationRule extends Recipe {
     final String description = "This recipes moves persistence.xml files into the root META-INF directory in source folder.";
 
     @Getter
-    final Set<String> tags = new HashSet<>(Arrays.asList("liberty", "websphere"));
+    final Set<String> tags = new HashSet<>( Arrays.asList( "liberty", "websphere" ) );
 
     private @Nullable File getProjectDirectory(File sourceFile, String projectName) {
         File parent = sourceFile.getParentFile();
-        while (parent != null && !parent.getName().equals(projectName)) {
+        while (parent != null && !parent.getName().equals( projectName )) {
             parent = parent.getParentFile();
         }
 
@@ -49,18 +49,18 @@ public class PersistenceXmlLocationRule extends Recipe {
         Path sourcePath = sourceFile.getSourcePath();
 
         String projectName = sourceFile.getMarkers()
-                .findFirst(JavaProject.class)
-                .map(JavaProject::getProjectName)
-                .orElse("");
+          .findFirst( JavaProject.class )
+          .map( JavaProject::getProjectName )
+          .orElse( "" );
 
-        File projectDirctory = getProjectDirectory(new File(sourcePath.toAbsolutePath().toString()), projectName);
+        File projectDirctory = getProjectDirectory( new File( sourcePath.toAbsolutePath().toString() ), projectName );
         if (projectDirctory != null) {
-            File[] subDirs = projectDirctory.listFiles(File::isDirectory);
+            File[] subDirs = projectDirctory.listFiles( File::isDirectory );
             if (subDirs != null) {
                 for (File subDir : subDirs) {
                     String dirName = subDir.getName().toLowerCase();
-                    if (dirName.endsWith("src") || "source".equals(dirName)) {
-                        srcDirs.add(subDir);
+                    if (dirName.endsWith( "src" ) || "source".equals( dirName )) {
+                        srcDirs.add( subDir );
                     }
                 }
             }
@@ -79,11 +79,11 @@ public class PersistenceXmlLocationRule extends Recipe {
                     SourceFile sourceFile = (SourceFile) tree;
 
                     Path sourcePath = ((SourceFile) tree).getSourcePath();
-                    if ("persistence.xml".equals(sourcePath.getFileName().toString())) {
+                    if ("persistence.xml".equals( sourcePath.getFileName().toString() )) {
                         String projectName = sourceFile.getMarkers()
-                                .findFirst( JavaProject.class )
-                                .map( JavaProject::getProjectName )
-                                .orElse( "" );
+                          .findFirst( JavaProject.class )
+                          .map( JavaProject::getProjectName )
+                          .orElse( "" );
 
                         List<File> srcDirs = getSrcDirectories( sourceFile );
                         boolean isValidPath = false;
@@ -103,7 +103,7 @@ public class PersistenceXmlLocationRule extends Recipe {
                             }
                         } else {
                             if (!sourcePath.toAbsolutePath().endsWith( "src" + File.separator + "META-INF" + File.separator + "persistence.xml" )) {
-                                File projectFile = getProjectDirectory( new File(sourcePath.toAbsolutePath().toString()), projectName );
+                                File projectFile = getProjectDirectory( new File( sourcePath.toAbsolutePath().toString() ), projectName );
                                 correctPath = projectFile.toPath().resolve( "src" ).resolve( "META-INF" ).resolve( "persistence.xml" );
                                 return ((SourceFile) tree).withSourcePath( correctPath );
                             }
@@ -115,7 +115,7 @@ public class PersistenceXmlLocationRule extends Recipe {
                         return sourceFile;
                     }
                 }
-                return super.visit(tree, ctx);
+                return super.visit( tree, ctx );
             }
         };
     }
