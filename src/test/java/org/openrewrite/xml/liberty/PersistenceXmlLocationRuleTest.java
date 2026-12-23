@@ -30,14 +30,14 @@ import static org.openrewrite.test.SourceSpecs.text;
 class PersistenceXmlLocationRuleTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipe(new PersistenceXmlLocationRule());
+        spec.recipe( new PersistenceXmlLocationRule() );
     }
 
     @DocumentExample
     @Test
     void movePersistenceXMLFileTest() {
         rewriteRun(
-          spec -> spec.expectedCyclesThatMakeChanges(1),
+          spec -> spec.expectedCyclesThatMakeChanges( 1 ),
           text(
             //language=xml
             """
@@ -47,11 +47,11 @@ class PersistenceXmlLocationRuleTest implements RewriteTest {
               </persistence>
               """,
             spec ->
-              project(spec, "testEjbWithJpa")
-                .path("testEjbWithJpa/notsrc/META-INF/persistence.xml")
-                .afterRecipe(pt ->
-                  assertThat(pt.getSourcePath())
-                    .isEqualTo(Path.of(System.getProperty("user.dir"), "testEjbWithJpa/src/META-INF/persistence.xml")))
+              project( spec, "testEjbWithJpa" )
+                .path( "testEjbWithJpa/notsrc/META-INF/persistence.xml" )
+                .afterRecipe( pt ->
+                  assertThat( pt.getSourcePath() )
+                    .isEqualTo( Path.of( System.getProperty( "user.dir" ), "testEjbWithJpa/src/META-INF/persistence.xml" ) ) )
           )
         );
     }

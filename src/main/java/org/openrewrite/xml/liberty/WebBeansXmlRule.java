@@ -52,49 +52,49 @@ public class WebBeansXmlRule extends Recipe {
     final String description = "This Recipe replaces OpenWebBeans schema in every beans.xml with the standard CDI schema.";
 
     @Getter
-    final Set<String> tags = singleton("liberty");
+    final Set<String> tags = singleton( "liberty" );
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return Preconditions.check(
-                new FindSourceFiles("**/beans.xml"),
-                new XmlVisitor<ExecutionContext>() {
-                    @Override
-                    public Xml visitTag(Xml.Tag tag, ExecutionContext ctx) {
-                        Xml.Tag t = (Xml.Tag) super.visitTag(tag, ctx);
+          new FindSourceFiles( "**/beans.xml" ),
+          new XmlVisitor<ExecutionContext>() {
+              @Override
+              public Xml visitTag(Xml.Tag tag, ExecutionContext ctx) {
+                  Xml.Tag t = (Xml.Tag) super.visitTag( tag, ctx );
 
-                        if ("WebBeans".equals(t.getName())) {
-                            Map<String, String> attrs = t.getAttributes().stream()
-                                    .collect(toMap(
-                                            Xml.Attribute::getKeyAsString,
-                                            Xml.Attribute::getValueAsString
-                                    ));
-                            String xmlns = attrs.get("xmlns");
+                  if ("WebBeans".equals( t.getName() )) {
+                      Map<String, String> attrs = t.getAttributes().stream()
+                        .collect( toMap(
+                          Xml.Attribute::getKeyAsString,
+                          Xml.Attribute::getValueAsString
+                        ) );
+                      String xmlns = attrs.get( "xmlns" );
 
-                            if ("urn:java:ee".equalsIgnoreCase(xmlns)) {
+                      if ("urn:java:ee".equalsIgnoreCase( xmlns )) {
 
-                                doAfterVisit(new ChangeTagName("WebBeans", "beans").getVisitor());
+                          doAfterVisit( new ChangeTagName( "WebBeans", "beans" ).getVisitor() );
 
-                                doAfterVisit(new ChangeTagAttribute(
-                                        "beans",
-                                        "xmlns",
-                                        "http://xmlns.jcp.org/xml/ns/javaee",
-                                        "urn:java:ee",
-                                        null
-                                ).getVisitor());
+                          doAfterVisit( new ChangeTagAttribute(
+                            "beans",
+                            "xmlns",
+                            "http://xmlns.jcp.org/xml/ns/javaee",
+                            "urn:java:ee",
+                            null
+                          ).getVisitor() );
 
-                                doAfterVisit(new ChangeTagAttribute(
-                                        "beans",
-                                        "xsi:schemaLocation",
-                                        "http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd",
-                                        null,
-                                        null
-                                ).getVisitor());
-                            }
-                        }
-                        return t;
-                    }
-                }
+                          doAfterVisit( new ChangeTagAttribute(
+                            "beans",
+                            "xsi:schemaLocation",
+                            "http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/beans_1_1.xsd",
+                            null,
+                            null
+                          ).getVisitor() );
+                      }
+                  }
+                  return t;
+              }
+          }
         );
     }
 }

@@ -27,7 +27,7 @@ class WebDDNamespaceTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipeFromResources("org.openrewrite.xml.liberty.WebDDNamespaceRule");
+          .recipeFromResources( "org.openrewrite.xml.liberty.WebDDNamespaceRule" );
     }
 
     @DocumentExample

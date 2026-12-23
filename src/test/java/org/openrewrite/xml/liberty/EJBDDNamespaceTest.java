@@ -27,7 +27,7 @@ class EJBDDNamespaceTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec
-          .recipeFromResources("org.openrewrite.xml.liberty.EJBDDNamespaceRule");
+          .recipeFromResources( "org.openrewrite.xml.liberty.EJBDDNamespaceRule" );
     }
 
     @DocumentExample

@@ -37,52 +37,52 @@ class RecipeMetadataTest {
         return Arrays.asList(
           "org.openrewrite.java.liberty",
           "org.openrewrite.xml.liberty",
-          "org.openrewrite.maven.liberty");
+          "org.openrewrite.maven.liberty" );
     }
 
     @ParameterizedTest
     @MethodSource("recipePackages")
     void everyRecipeIsTaggedLiberty(String packageName) {
-        List<Recipe> recipes = recipesIn(packageName);
-        assertThat(recipes).as("No recipes found in %s", packageName).isNotEmpty();
-        assertThat(recipes).allSatisfy(recipe -> assertThat(recipe.getTags())
-          .as(recipe.getName())
-          .contains("liberty"));
+        List<Recipe> recipes = recipesIn( packageName );
+        assertThat( recipes ).as( "No recipes found in %s", packageName ).isNotEmpty();
+        assertThat( recipes ).allSatisfy( recipe -> assertThat( recipe.getTags() )
+          .as( recipe.getName() )
+          .contains( "liberty" ) );
     }
 
     @ParameterizedTest
     @MethodSource("recipePackages")
     void everyRecipePackageDeclaresACategory(String packageName) {
-        assertThat(libertyCategories())
-          .as("category.yml declares no category for %s, so the docs fall back to a synthetic one", packageName)
-          .anySatisfy(category -> assertThat(category.getPackageName()).isEqualTo(packageName));
+        assertThat( libertyCategories() )
+          .as( "category.yml declares no category for %s, so the docs fall back to a synthetic one", packageName )
+          .anySatisfy( category -> assertThat( category.getPackageName() ).isEqualTo( packageName ) );
     }
 
     @Test
     void everyDeclaredCategoryHasRecipes() {
         Set<String> packagesWithRecipes = recipePackages().stream()
-          .filter(packageName -> !recipesIn(packageName).isEmpty())
-          .collect(toSet());
-        assertThat(libertyCategories()).allSatisfy(category -> assertThat(packagesWithRecipes)
-          .as("category.yml declares a category for %s, which contains no recipes", category.getPackageName())
-          .contains(category.getPackageName()));
+          .filter( packageName -> !recipesIn( packageName ).isEmpty() )
+          .collect( toSet() );
+        assertThat( libertyCategories() ).allSatisfy( category -> assertThat( packagesWithRecipes )
+          .as( "category.yml declares a category for %s, which contains no recipes", category.getPackageName() )
+          .contains( category.getPackageName() ) );
     }
 
     private static List<Recipe> recipesIn(String packageName) {
         return Environment.builder()
-          .scanRuntimeClasspath(packageName)
+          .scanRuntimeClasspath( packageName )
           .build()
           .listRecipes().stream()
-          .filter(recipe -> recipe.getName().startsWith(packageName))
-          .collect(toList());
+          .filter( recipe -> recipe.getName().startsWith( packageName ) )
+          .collect( toList() );
     }
 
     private static List<CategoryDescriptor> libertyCategories() {
         return Environment.builder()
-          .scanRuntimeClasspath(recipePackages().toArray(new String[0]))
+          .scanRuntimeClasspath( recipePackages().toArray( new String[0] ) )
           .build()
           .listCategoryDescriptors().stream()
-          .filter(category -> category.getPackageName().endsWith(".liberty"))
-          .collect(toList());
+          .filter( category -> category.getPackageName().endsWith( ".liberty" ) )
+          .collect( toList() );
     }
 }

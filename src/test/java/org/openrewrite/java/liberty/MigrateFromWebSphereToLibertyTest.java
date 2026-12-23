@@ -27,7 +27,7 @@ class MigrateFromWebSphereToLibertyTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipeFromResources("org.openrewrite.java.liberty.MigrateFromWebSphereToLiberty");
+        spec.recipeFromResources( "org.openrewrite.java.liberty.MigrateFromWebSphereToLiberty" );
     }
 
     @DocumentExample
@@ -51,7 +51,7 @@ class MigrateFromWebSphereToLibertyTest implements RewriteTest {
                 <!-- some beans here -->
               </beans>
               """,
-            spec -> spec.path("src/main/resources/META-INF/beans.xml")
+            spec -> spec.path( "src/main/resources/META-INF/beans.xml" )
           )
         );
     }

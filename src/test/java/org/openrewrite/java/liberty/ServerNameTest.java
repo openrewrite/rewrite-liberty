@@ -27,7 +27,7 @@ class ServerNameTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipe(new ServerName());
+        spec.recipe( new ServerName() );
     }
 
     //language=java
@@ -67,10 +67,10 @@ class ServerNameTest implements RewriteTest {
     @Test
     void replaceGetFullNameTest() {
         rewriteRun(
-          java(serverNameClass),
+          java( serverNameClass ),
           //language=java
           java(
-                """
+            """
               import com.ibm.websphere.runtime.ServerName;
 
               class ServerNameUsage {
@@ -79,7 +79,7 @@ class ServerNameTest implements RewriteTest {
                   }
               }
               """,
-                """
+            """
               class ServerNameUsage {
                   void doX() {
                       System.getProperty("wlp.server.name");
@@ -93,10 +93,10 @@ class ServerNameTest implements RewriteTest {
     @Test
     void replaceGetDisplayNameTest() {
         rewriteRun(
-          java(serverNameClass),
+          java( serverNameClass ),
           //language=java
           java(
-                """
+            """
               import com.ibm.websphere.runtime.ServerName;
 
               class ServerNameUsage {
@@ -105,7 +105,7 @@ class ServerNameTest implements RewriteTest {
                   }
               }
               """,
-                """
+            """
               class ServerNameUsage {
                   void doX() {
                       System.getProperty("wlp.server.name");
@@ -119,10 +119,10 @@ class ServerNameTest implements RewriteTest {
     @Test
     void replaceGetProcessNameTest() {
         rewriteRun(
-          java(adminServiceClass),
+          java( adminServiceClass ),
           //language=java
           java(
-                """
+            """
               import com.ibm.websphere.management.AdminService;
 
               class ServerNameUsage {
@@ -131,7 +131,7 @@ class ServerNameTest implements RewriteTest {
                   }
               }
               """,
-                """
+            """
               class ServerNameUsage {
                   void doX() {
                       System.getProperty("wlp.server.name");
@@ -145,10 +145,10 @@ class ServerNameTest implements RewriteTest {
     @Test
     void replaceGetServerNameTest() {
         rewriteRun(
-          java(rasHelper),
+          java( rasHelper ),
           //language=java
           java(
-                """
+            """
               import com.ibm.ejs.ras.RasHelper;
 
               class ServerNameUsage {
@@ -157,7 +157,7 @@ class ServerNameTest implements RewriteTest {
                   }
               }
               """,
-                """
+            """
               class ServerNameUsage {
                   void doX() {
                       System.getProperty("wlp.server.name");

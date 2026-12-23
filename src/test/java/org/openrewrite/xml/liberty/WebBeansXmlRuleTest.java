@@ -26,7 +26,7 @@ class WebBeansXmlRuleTest implements RewriteTest {
 
     @Override
     public void defaults(RecipeSpec spec) {
-        spec.recipe(new WebBeansXmlRule());
+        spec.recipe( new WebBeansXmlRule() );
     }
 
     @DocumentExample
@@ -49,7 +49,7 @@ class WebBeansXmlRuleTest implements RewriteTest {
                 <!-- some beans here -->
               </beans>
               """,
-            spec -> spec.path("src/main/resources/META-INF/beans.xml")
+            spec -> spec.path( "src/main/resources/META-INF/beans.xml" )
           )
         );
     }
@@ -69,7 +69,7 @@ class WebBeansXmlRuleTest implements RewriteTest {
               </beans>
               """,
             // still beans.xml so recipe will run, but should make zero edits
-            spec -> spec.path("beans.xml")
+            spec -> spec.path( "beans.xml" )
           )
         );
     }
